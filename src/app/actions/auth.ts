@@ -13,7 +13,7 @@ export async function signInAction(values: z.infer<typeof authSchema>) {
   return safeAction(async () => {
     const parsed = authSchema.safeParse(values);
     if (!parsed.success) {
-      throw new Error(parsed.error.errors[0]?.message ?? "Invalid credentials.");
+      throw new Error(parsed.error.issues[0]?.message ?? "Invalid credentials.");
     }
 
     const supabase = await createSupabaseServerClient();
@@ -34,7 +34,7 @@ export async function signUpAction(values: z.infer<typeof signUpSchema>) {
   return safeAction(async () => {
     const parsed = signUpSchema.safeParse(values);
     if (!parsed.success) {
-      throw new Error(parsed.error.errors[0]?.message ?? "Invalid sign up info.");
+      throw new Error(parsed.error.issues[0]?.message ?? "Invalid sign up info.");
     }
 
     const supabase = await createSupabaseServerClient();

@@ -8,7 +8,7 @@ export const eventSchema = z.object({
     .min(2, "Event name must be at least 2 characters.")
     .max(80, "Event name must be 80 characters or fewer."),
   sport: z.enum(SPORT_OPTIONS, {
-    required_error: "Select a sport type.",
+    message: "Select a sport type.",
   }),
   startTime: z.string().min(1, "Pick a date and time."),
   description: z

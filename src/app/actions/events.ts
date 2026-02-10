@@ -14,7 +14,7 @@ export async function createEventAction(values: z.infer<typeof eventSchema>) {
   return safeAction(async () => {
     const parsed = eventSchema.safeParse(values);
     if (!parsed.success) {
-      throw new Error(parsed.error.errors[0]?.message ?? "Invalid event data.");
+      throw new Error(parsed.error.issues[0]?.message ?? "Invalid event data.");
     }
 
     const { supabase, user } = await requireUser();
@@ -58,12 +58,12 @@ export async function updateEventAction(
   return safeAction(async () => {
     const parsedId = eventIdSchema.safeParse(values.id);
     if (!parsedId.success) {
-      throw new Error(parsedId.error.errors[0]?.message ?? "Invalid event.");
+      throw new Error(parsedId.error.issues[0]?.message ?? "Invalid event.");
     }
 
     const parsed = eventSchema.safeParse(values);
     if (!parsed.success) {
-      throw new Error(parsed.error.errors[0]?.message ?? "Invalid event data.");
+      throw new Error(parsed.error.issues[0]?.message ?? "Invalid event data.");
     }
 
     const { supabase, user } = await requireUser();
@@ -106,7 +106,7 @@ export async function deleteEventAction(id: string) {
   return safeAction(async () => {
     const parsedId = eventIdSchema.safeParse(id);
     if (!parsedId.success) {
-      throw new Error(parsedId.error.errors[0]?.message ?? "Invalid event.");
+      throw new Error(parsedId.error.issues[0]?.message ?? "Invalid event.");
     }
 
     const { supabase, user } = await requireUser();
